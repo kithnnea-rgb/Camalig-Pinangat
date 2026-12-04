@@ -6,9 +6,9 @@
 }
 
 body {
-  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-  background-color: #f5f0eb;
-  color: #2d3748;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background-color: #f3ede4;
+  color: #292524;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -18,20 +18,20 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 500px;
+  max-width: 560px;
 }
 
-/* SINGLE ACTION SCREEN CARD */
+/* EDITORIAL HERITAGE CARD */
 .screen {
   display: none;
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 26px 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  background: #fffdf9;
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 12px 32px rgba(41, 37, 36, 0.08);
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e0d5;
 }
 
 .screen.active {
@@ -39,22 +39,52 @@ body {
 }
 
 .badge {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   background: #e6f4ea;
-  color: #137333;
+  color: #1b4332;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   padding: 4px 12px;
-  border-radius: 12px;
+  border-radius: 999px;
   margin-bottom: 10px;
 }
 
-h1 { font-size: 28px; color: #1b4332; margin-bottom: 6px; }
-h2 { font-size: 22px; color: #2d6a4f; margin-bottom: 8px; }
-p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
-.subtitle { font-size: 16px; color: #718096; margin-bottom: 14px; }
-.intro-note { font-size: 13.5px; color: #718096; max-width: 380px; }
+h1 {
+  font-size: 30px;
+  color: #1b4332;
+  margin-bottom: 6px;
+  letter-spacing: -0.3px;
+}
+
+h2 {
+  font-size: 22px;
+  color: #2d6a4f;
+  margin-bottom: 8px;
+}
+
+p {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  font-size: 14.5px;
+  color: #57534e;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  font-family: 'Georgia', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: #78716c;
+  margin-bottom: 12px;
+}
+
+.intro-note {
+  font-size: 13.5px;
+  color: #78716c;
+  max-width: 410px;
+}
 
 /* BUTTONS */
 .btn-wrapper {
@@ -66,6 +96,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .btn-primary {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   background: #2d6a4f;
   color: #ffffff;
   border: none;
@@ -84,9 +115,10 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .btn-secondary {
-  background: #edf2f7;
-  color: #2d3748;
-  border: 1px solid #cbd5e0;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  background: #f5f0e6;
+  color: #292524;
+  border: 1px solid #d6ccc2;
   padding: 12px 20px;
   font-size: 14px;
   font-weight: 600;
@@ -99,7 +131,41 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
   display: none !important;
 }
 
-/* VISUAL BANNERS & INFO CARDS (CONTEXT SCREENS) */
+/* CUSTOM SVG ILLUSTRATIONS */
+.drawing-slot, .pot-display {
+  margin: 8px 0 12px 0;
+}
+
+.hero-art {
+  width: 170px;
+  height: 132px;
+}
+
+.pot-art {
+  width: 130px;
+  height: 102px;
+}
+
+.kamalig-art {
+  width: 165px;
+  height: 86px;
+  margin-bottom: 4px;
+}
+
+.ing-svg {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 6px;
+}
+
+.crop-svg {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* VISUAL BANNERS & INFO CARDS */
 .visual-banner {
   width: 100%;
   margin: 8px 0 14px 0;
@@ -109,7 +175,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
   width: 100%;
   height: auto;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e7e0d5;
 }
 
 .info-cards {
@@ -122,35 +188,24 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .info-item {
-  background: #f8fafc;
+  background: #f8f5ef;
   border-left: 4px solid #2d6a4f;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: 8px;
 }
 
 .info-item strong {
+  font-family: 'Georgia', serif;
   display: block;
-  font-size: 13.5px;
+  font-size: 14px;
   color: #1b4332;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .info-item p {
   font-size: 13px;
   margin: 0;
-  color: #4a5568;
-}
-
-/* EMOJI ILLUSTRATIONS */
-.drawing-slot, .pot-display {
-  margin: 10px 0;
-}
-
-.hero-emoji, .pot-emoji, .kamalig-emoji {
-  font-size: 76px;
-  line-height: 1.1;
-  display: inline-block;
-  user-select: none;
+  color: #44403c;
 }
 
 .feedback-msg {
@@ -162,10 +217,9 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .feedback-error {
-  color: #c53030 !important;
+  color: #b91c1c !important;
 }
 
-/* SHAKE ANIMATION FOR WRONG MOVES */
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-8px); }
@@ -176,7 +230,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
   animation: shake 0.3s ease-in-out;
 }
 
-/* GAME 1: COOKING (6 ITEMS) */
+/* GAME 1: COOKING */
 .ingredient-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -186,8 +240,9 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .ing-card {
-  background: #f7fafc;
-  border: 2px solid #edf2f7;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  background: #f8f5ef;
+  border: 1.5px solid #e7e0d5;
   border-radius: 12px;
   padding: 10px 6px;
   display: flex;
@@ -198,25 +253,19 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .ing-card:hover:not(:disabled) {
-  transform: scale(1.04);
+  transform: translateY(-2px);
   border-color: #2d6a4f;
 }
 
 .ing-card:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
-.ing-emoji {
-  font-size: 32px;
-  line-height: 1.1;
-  margin-bottom: 4px;
-}
-
-.ing-card span:last-child {
+.ing-card span {
   font-size: 12px;
   font-weight: 600;
-  color: #2d3748;
+  color: #292524;
 }
 
 .pot-badge-list {
@@ -228,6 +277,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .tag-badge {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   background: #d8f3dc;
   color: #1b4332;
   font-size: 11.5px;
@@ -236,8 +286,9 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
   font-weight: 600;
 }
 
-/* GAME 2: FARMING (3x3 GRID + HUD) */
+/* GAME 2: FARMING */
 .hud-bar {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   display: flex;
   gap: 12px;
   justify-content: center;
@@ -248,19 +299,19 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
   background: #e6f4ea;
   color: #1b4332;
   font-weight: 700;
-  font-size: 14px;
+  font-size: 13.5px;
   padding: 6px 14px;
   border-radius: 20px;
 }
 
 .timer-pill {
-  background: #fefcbf;
-  color: #744210;
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .timer-danger {
-  background: #fed7d7;
-  color: #9b2c2c;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .farm-grid-3x3 {
@@ -272,23 +323,17 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .crop-btn {
-  background: #f4ebd9;
-  border: 2px dashed #cbd5e0;
+  background: #efe6d5;
+  border: 1.5px dashed #c7b9a5;
   border-radius: 14px;
-  padding: 14px 8px;
+  padding: 12px 6px;
   cursor: pointer;
   transition: transform 0.12s ease, opacity 0.2s ease;
 }
 
 .crop-btn:hover:not(:disabled) {
-  transform: scale(1.05);
+  transform: scale(1.04);
   border-color: #2d6a4f;
-}
-
-.crop-emoji {
-  font-size: 36px;
-  line-height: 1.1;
-  display: inline-block;
 }
 
 /* GAME 3: ARCHIVES */
@@ -301,30 +346,43 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .archive-btn {
-  background: #edf2f7;
-  border: 1px solid #cbd5e0;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  background: #f8f5ef;
+  border: 1px solid #d6ccc2;
   padding: 11px 12px;
   border-radius: 10px;
   text-align: left;
   font-size: 13px;
   cursor: pointer;
   font-weight: 600;
+  color: #292524;
   transition: background 0.15s ease;
 }
 
 .archive-btn:hover {
-  background: #e2e8f0;
+  background: #efe6d5;
+}
+
+.era-tag {
+  display: inline-block;
+  background: #e7e0d5;
+  color: #57534e;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  margin-right: 6px;
+  font-weight: 700;
 }
 
 .kamalig-drop {
-  background: #fefcbf;
-  border: 2px solid #ecc94b;
+  background: #fef9e7;
+  border: 1.5px solid #e9c46a;
   border-radius: 12px;
   padding: 12px;
   width: 100%;
 }
 
-/* GAME 4 & CUTSCENE: INTERACTIVE WORLD MAP */
+/* GAME 4 & CUTSCENE: WORLD MAP */
 .map-container {
   width: 100%;
   margin: 8px 0 14px 0;
@@ -333,8 +391,8 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 .world-map-svg {
   width: 100%;
   height: auto;
-  border-radius: 12px;
-  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  border: 1px solid #93c5fd;
 }
 
 @keyframes dashFlow {
@@ -346,6 +404,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .form-group {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   width: 100%;
   text-align: left;
   margin-bottom: 12px;
@@ -354,7 +413,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 .form-group label {
   font-size: 13px;
   font-weight: 700;
-  color: #4a5568;
+  color: #44403c;
   display: block;
   margin-bottom: 5px;
 }
@@ -362,14 +421,16 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 .input-field {
   width: 100%;
   padding: 11px;
-  border: 1px solid #cbd5e0;
+  border: 1px solid #d6ccc2;
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
+  background: #ffffff;
 }
 
 /* SUMMARY SCREEN */
 .summary-list {
+  font-family: 'Segoe UI', -apple-system, sans-serif;
   width: 100%;
   max-height: 250px;
   overflow-y: auto;
@@ -378,7 +439,7 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .summary-card {
-  background: #f7fafc;
+  background: #f8f5ef;
   border-left: 4px solid #2d6a4f;
   padding: 12px;
   margin-bottom: 10px;
@@ -386,4 +447,4 @@ p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
 }
 
 .summary-card strong { color: #1b4332; font-size: 14px; }
-.summary-card p { font-size: 13px; margin: 4px 0 0 0; font-style: italic; color: #4a5568; }
+.summary-card p { font-size: 13px; margin: 4px 0 0 0; font-style: italic; color: #57534e; }
