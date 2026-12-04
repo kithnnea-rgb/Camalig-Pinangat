@@ -307,4 +307,185 @@
           <!-- Ocean Background -->
           <rect width="600" height="300" rx="14" fill="url(#oceanGrad)"/>
 
-          <!-- Latitude & Longitude Graticule
+          <!-- Latitude & Longitude Graticule -->
+          <g stroke="#7dd3fc" stroke-width="0.7" opacity="0.65">
+            <line x1="0" y1="55" x2="600" y2="55" stroke-dasharray="2 4"/>
+            <line x1="0" y1="108" x2="600" y2="108" stroke-dasharray="4 3"/>
+            <line x1="0" y1="158" x2="600" y2="158"/>
+            <line x1="0" y1="208" x2="600" y2="208" stroke-dasharray="4 3"/>
+            <line x1="150" y1="0" x2="150" y2="300" stroke-dasharray="2 4"/>
+            <line x1="300" y1="0" x2="300" y2="300" stroke-dasharray="2 4"/>
+            <line x1="450" y1="0" x2="450" y2="300" stroke-dasharray="2 4"/>
+          </g>
+          <text x="8" y="154" font-size="6.5" fill="#0284c7" opacity="0.75" font-family="sans-serif">EQUATOR</text>
+
+          <!-- DETAILED CONTINENTS & ARCHIPELAGOS -->
+          <g fill="#68a67d" stroke="#2d6a4f" stroke-width="0.9" stroke-linejoin="round" filter="url(#landShadow)">
+            <!-- North America & Central America -->
+            <path d="M36 46 L68 38 L108 36 L146 42 L176 58 L166 78 L152 88 L142 104 L126 116 L112 118 L102 128 L114 142 L124 150 L118 154 L102 142 L88 124 L78 102 L64 82 L44 66 Z"/>
+            <!-- Greenland -->
+            <path d="M184 22 L222 18 L234 34 L212 52 L192 48 Z"/>
+            <!-- Caribbean Islands -->
+            <path d="M132 124 L146 125 L144 129 L132 128 Z"/>
+            <!-- South America -->
+            <path d="M126 154 L152 156 L178 174 L188 196 L174 226 L154 256 L142 276 L134 274 L134 242 L126 206 L120 176 Z"/>
+            <!-- UK & Ireland -->
+            <path d="M266 56 L275 54 L277 68 L267 70 Z"/>
+            <!-- Scandinavia -->
+            <path d="M292 32 L318 26 L328 42 L314 54 L298 52 L290 42 Z"/>
+            <!-- Continental Europe -->
+            <path d="M268 74 L292 64 L324 62 L338 74 L334 90 L316 94 L304 92 L296 98 L286 90 L272 94 L266 84 Z"/>
+            <!-- Africa -->
+            <path d="M266 102 L302 100 L332 108 L348 134 L362 142 L352 168 L342 198 L324 228 L308 230 L298 202 L294 172 L274 162 L258 144 L256 120 Z"/>
+            <!-- Madagascar -->
+            <path d="M358 192 L365 190 L363 212 L356 212 Z"/>
+            <!-- Mainland Asia & Middle East -->
+            <path d="M332 54 L378 36 L442 34 L504 42 L538 54 L522 68 L498 76 L496 96 L482 114 L468 112 L462 128 L452 138 L444 124 L434 112 L416 116 L402 136 L392 134 L382 112 L364 114 L350 124 L336 112 L344 96 L334 86 Z"/>
+            <!-- Sri Lanka -->
+            <circle cx="406" cy="142" r="2.2"/>
+            <!-- Japan Archipelago -->
+            <path d="M510 76 L516 74 L518 88 L508 98 L502 96 L508 86 Z"/>
+            <!-- Taiwan -->
+            <ellipse cx="486" cy="116" rx="2.2" ry="4.5"/>
+            <!-- Philippine Archipelago -->
+            <path d="M483 125 L488 125 L489 136 L485 137 Z"/>
+            <path d="M485 139 L491 139 L490 144 L485 144 Z"/>
+            <path d="M486 146 L493 146 L492 153 L485 152 Z"/>
+            <!-- Maritime Southeast Asia -->
+            <path d="M438 148 L452 162 L448 166 L434 152 Z"/>
+            <path d="M454 170 L474 172 L474 176 L454 174 Z"/>
+            <path d="M464 148 L480 148 L482 164 L466 164 Z"/>
+            <path d="M486 156 L494 156 L492 168 L486 166 Z"/>
+            <!-- Papua New Guinea -->
+            <path d="M506 164 L528 168 L526 176 L506 172 Z"/>
+            <!-- Australia -->
+            <path d="M486 192 L522 186 L546 202 L548 228 L532 244 L506 238 L484 232 L480 212 Z"/>
+            <!-- New Zealand -->
+            <path d="M562 246 L568 242 L566 258 L558 262 Z"/>
+          </g>
+
+          <!-- Compass Rose -->
+          <g transform="translate(52, 245)" opacity="0.8">
+            <circle cx="0" cy="0" r="16" fill="#fffdf9" stroke="#2d6a4f" stroke-width="1"/>
+            <polygon points="0,-13 3,0 0,13 -3,0" fill="#2d6a4f"/>
+            <polygon points="-13,0 0,-3 13,0 0,3" fill="#bc5d2e"/>
+            <text x="0" y="-18" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#1b4332">N</text>
+          </g>
+
+          <!-- Flight Arc Path -->
+          <path id="map-flight-arc" d="M487 134 Q500 102 512 88" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 3"/>
+
+          <!-- Origin Pin: Camalig, Albay, Philippines -->
+          <circle cx="487" cy="134" r="7" fill="rgba(45, 106, 79, 0.25)"/>
+          <circle cx="487" cy="134" r="4" fill="#1b4332" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="424" y="138" width="58" height="13" rx="3" fill="#1b4332"/>
+          <text x="453" y="147" font-size="7" font-weight="bold" text-anchor="middle" fill="#ffffff">Camalig, PH</text>
+
+          <!-- Destination Pin -->
+          <g id="dest-pin-group" transform="translate(512, 88)">
+            <circle cx="0" cy="0" r="10" fill="rgba(220, 38, 38, 0.25)"/>
+            <circle cx="0" cy="0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+          </g>
+          <g id="dest-label-group" transform="translate(512, 74)">
+            <rect x="-34" y="-9" width="68" height="13" rx="3" fill="#991b1b"/>
+            <text id="dest-pin-label" x="0" y="0" font-size="7" font-weight="bold" text-anchor="middle" fill="#ffffff">Tokyo, Japan</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="form-group">
+        <label for="dest-city">Destination City:</label>
+        <select id="dest-city" class="input-field" onchange="updateMapPreview()">
+          <option value="Tokyo, Japan" data-x="512" data-y="88">Tokyo, Japan</option>
+          <option value="Singapore" data-x="452" data-y="156">Singapore</option>
+          <option value="Dubai, UAE" data-x="362" data-y="112">Dubai, UAE</option>
+          <option value="Riyadh, Saudi Arabia" data-x="350" data-y="114">Riyadh, Saudi Arabia</option>
+          <option value="London, UK" data-x="272" data-y="65">London, UK</option>
+          <option value="New York, USA" data-x="156" data-y="86">New York, USA</option>
+          <option value="Toronto, Canada" data-x="146" data-y="78">Toronto, Canada</option>
+          <option value="Los Angeles, USA" data-x="84" data-y="96">Los Angeles, USA</option>
+          <option value="Sydney, Australia" data-x="544" data-y="232">Sydney, Australia</option>
+          <option value="Manila, Philippines" data-x="485" data-y="131">Manila, Philippines</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="package-msg">Package Note / Message:</label>
+        <textarea id="package-msg" class="input-field" rows="2" placeholder="Write a warm message from home..."></textarea>
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="triggerDelivery()">Ship Package Across the Atlas &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 9. DELIVERY CUTSCENE WITH DETAILED ATLAS FLIGHT -->
+    <section id="screen-cutscene" class="screen">
+      <span class="badge">In Transit</span>
+      <h2 id="cutscene-title">Departing Camalig, Albay...</h2>
+
+      <div class="map-container">
+        <svg viewBox="0 0 600 300" class="world-map-svg" aria-label="Animated package flight across the world">
+          <rect width="600" height="300" rx="14" fill="url(#oceanGrad)"/>
+          <g stroke="#7dd3fc" stroke-width="0.7" opacity="0.65">
+            <line x1="0" y1="108" x2="600" y2="108" stroke-dasharray="4 3"/>
+            <line x1="0" y1="158" x2="600" y2="158"/>
+            <line x1="0" y1="208" x2="600" y2="208" stroke-dasharray="4 3"/>
+          </g>
+
+          <g fill="#68a67d" stroke="#2d6a4f" stroke-width="0.9" stroke-linejoin="round">
+            <path d="M36 46 L68 38 L108 36 L146 42 L176 58 L166 78 L152 88 L142 104 L126 116 L112 118 L102 128 L114 142 L124 150 L118 154 L102 142 L88 124 L78 102 L64 82 L44 66 Z"/>
+            <path d="M184 22 L222 18 L234 34 L212 52 L192 48 Z"/>
+            <path d="M126 154 L152 156 L178 174 L188 196 L174 226 L154 256 L142 276 L134 274 L134 242 L126 206 L120 176 Z"/>
+            <path d="M266 56 L275 54 L277 68 L267 70 Z"/>
+            <path d="M292 32 L318 26 L328 42 L314 54 L298 52 L290 42 Z"/>
+            <path d="M268 74 L292 64 L324 62 L338 74 L334 90 L316 94 L304 92 L296 98 L286 90 L272 94 L266 84 Z"/>
+            <path d="M266 102 L302 100 L332 108 L348 134 L362 142 L352 168 L342 198 L324 228 L308 230 L298 202 L294 172 L274 162 L258 144 L256 120 Z"/>
+            <path d="M358 192 L365 190 L363 212 L356 212 Z"/>
+            <path d="M332 54 L378 36 L442 34 L504 42 L538 54 L522 68 L498 76 L496 96 L482 114 L468 112 L462 128 L452 138 L444 124 L434 112 L416 116 L402 136 L392 134 L382 112 L364 114 L350 124 L336 112 L344 96 L334 86 Z"/>
+            <path d="M510 76 L516 74 L518 88 L508 98 L502 96 L508 86 Z"/>
+            <path d="M483 125 L488 125 L489 136 L485 137 Z"/>
+            <path d="M485 139 L491 139 L490 144 L485 144 Z"/>
+            <path d="M486 146 L493 146 L492 153 L485 152 Z"/>
+            <path d="M438 148 L452 162 L448 166 L434 152 Z"/>
+            <path d="M454 170 L474 172 L474 176 L454 174 Z"/>
+            <path d="M464 148 L480 148 L482 164 L466 164 Z"/>
+            <path d="M486 156 L494 156 L492 168 L486 166 Z"/>
+            <path d="M506 164 L528 168 L526 176 L506 172 Z"/>
+            <path d="M486 192 L522 186 L546 202 L548 228 L532 244 L506 238 L484 232 L480 212 Z"/>
+            <path d="M562 246 L568 242 L566 258 L558 262 Z"/>
+          </g>
+
+          <path id="cutscene-flight-arc" class="animated-arc" d="M487 134 Q500 102 512 88" fill="none" stroke="#dc2626" stroke-width="3" stroke-dasharray="6 4"/>
+          <circle cx="487" cy="134" r="4.5" fill="#1b4332" stroke="#ffffff" stroke-width="1.5"/>
+          <circle id="cutscene-dest-dot" cx="512" cy="88" r="5.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+
+          <!-- Vector Cargo Plane Marker -->
+          <g id="cutscene-plane" transform="translate(487, 134)">
+            <circle cx="0" cy="0" r="11" fill="#1b4332" stroke="#ffffff" stroke-width="1.5"/>
+            <polygon points="6,0 -4,-4.5 -2,0 -4,4.5" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <p id="cutscene-text">Flying frozen pinangat across the oceans...</p>
+    </section>
+
+    <!-- 10. FINAL WEB SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <span class="badge">Presentation Summary</span>
+      <h2>Packages Delivered Wall</h2>
+      <p>Every frozen Pinangat care package shipped during your presentation:</p>
+
+      <div id="summary-grid" class="summary-list"></div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="resetApp()">Send Another Package &circlearrowleft;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js?v=7"></script>
+</body>
+</html>
