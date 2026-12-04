@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From Bicol with Love</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+  <main class="app-container">
+
+    <!-- 1. TITLE SCREEN -->
+    <section id="screen-title" class="screen active">
+      <span class="badge">Bicol Heritage</span>
+      <h1>Camalig Pinangat</h1>
+      <p class="subtitle">An Interactive Cultural Game &amp; Presentation</p>
+      
+      <div class="drawing-slot">
+        <span class="hero-emoji" role="img" aria-label="Pinangat Parcel">📦</span>
+      </div>
+      <p class="intro-note">Master the traditional recipe, survive volcanic harvests, preserve Spanish-era archives, and ship home-cooked pinangat across the globe.</p>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-game1')">Start Journey &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 2. GAME 1: COOKING GAME (HARDER: 2 IMPOSTORS + RESET PENALTY) -->
+    <section id="screen-game1" class="screen">
+      <span class="badge">Challenge 1 of 4</span>
+      <h2>Pack the Palayok</h2>
+      <p>Select <strong>only the 4 authentic ingredients</strong>. Adding a modern impostor ruins the batch and resets your pot!</p>
+
+      <div id="pot-box" class="pot-display">
+        <span class="pot-emoji" role="img" aria-label="Clay Pot">🍲</span>
+        <p id="cook-feedback" class="feedback-msg">Pot is empty (0 / 4)</p>
+        <div id="pot-contents" class="pot-badge-list"></div>
+      </div>
+
+      <div class="ingredient-grid">
+        <button class="ing-card" onclick="addIngredient('Natong Leaves', true, this)">
+          <span class="ing-emoji">🌿</span>
+          <span>Natong (Taro)</span>
+        </button>
+        <button class="ing-card" onclick="addIngredient('Soy Sauce', false, this)">
+          <span class="ing-emoji">🍶</span>
+          <span>Soy Sauce</span>
+        </button>
+        <button class="ing-card" onclick="addIngredient('Fresh Gata', true, this)">
+          <span class="ing-emoji">🥥</span>
+          <span>Fresh Gata</span>
+        </button>
+        <button class="ing-card" onclick="addIngredient('Sili Labuyo', true, this)">
+          <span class="ing-emoji">🌶️</span>
+          <span>Sili Labuyo</span>
+        </button>
+        <button class="ing-card" onclick="addIngredient('Tomatoes', false, this)">
+          <span class="ing-emoji">🍅</span>
+          <span>Tomatoes</span>
+        </button>
+        <button class="ing-card" onclick="addIngredient('Boyod Shrimp', true, this)">
+          <span class="ing-emoji">🦐</span>
+          <span>Boyod Shrimp</span>
+        </button>
+      </div>
+
+      <div class="btn-wrapper">
+        <button id="btn-cook-next" class="btn-primary hidden" onclick="nextScreen('screen-context1')">Dish Prepared! Explore Culinary Craft &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 3. CONTEXT 1: DEEP CULINARY DISCUSSION -->
+    <section id="screen-context1" class="screen">
+      <span class="badge">Culinary Craft &amp; Technique</span>
+      <h2>The Anatomy of Camalig Pinangat</h2>
+
+      <!-- ILLUSTRATED BANNER: PALAYOK OVER EMBERS -->
+      <div class="visual-banner">
+        <svg viewBox="0 0 360 120" class="scene-svg" aria-label="Palayok simmering over embers">
+          <rect width="360" height="120" rx="12" fill="#fdf6ec"/>
+          <!-- Glowing Embers -->
+          <ellipse cx="180" cy="102" rx="65" ry="10" fill="#2d3748"/>
+          <circle cx="155" cy="100" r="5" fill="#dd6b20"/>
+          <circle cx="180" cy="98" r="6" fill="#e53e3e"/>
+          <circle cx="205" cy="100" r="5" fill="#ed8936"/>
+          <!-- Clay Palayok -->
+          <path d="M135 55 C135 88, 225 88, 225 55 Z" fill="#9c4221"/>
+          <ellipse cx="180" cy="55" rx="45" ry="10" fill="#7b341e"/>
+          <path d="M145 50 C145 36, 215 36, 215 50 Z" fill="#c05621"/>
+          <circle cx="180" cy="35" r="5" fill="#7b341e"/>
+          <!-- Steam Lines -->
+          <path d="M160 26 Q155 18 162 10" stroke="#a0aec0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M180 22 Q175 14 182 6" stroke="#a0aec0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M200 26 Q195 18 202 10" stroke="#a0aec0" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Taro Leaf Accents -->
+          <path d="M55 85 Q40 50 75 45 Q90 70 55 85 Z" fill="#2d6a4f"/>
+          <path d="M305 85 Q320 50 285 45 Q270 70 305 85 Z" fill="#40916c"/>
+        </svg>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-item">
+          <strong>🌿 Double-Layer Taro Wrapping</strong>
+          <p>Broad, cured <em>natong</em> leaves are layered twice to hold minced taro, <em>boyod</em> (freshwater shrimp) or pork, and crushed ginger, then tied securely with dried coconut midribs (<em>balagbag</em>).</p>
+        </div>
+        <div class="info-item">
+          <strong>🥥 Two-Stage Gata Extraction</strong>
+          <p>Parcels simmer slowly over low wood embers in thin second-press coconut milk (<em>pangalawang gata</em>) for hours before rich first-press cream (<em>kakang gata</em>) and <em>sili labuyo</em> finish the glaze.</p>
+        </div>
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="startFarmGame()">Play History Game 2 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 4. GAME 2: PLANTING & HARVESTING GAME (HARDER: 3x3 GRID + 15s TIMER) -->
+    <section id="screen-game2" class="screen">
+      <span class="badge">Challenge 2 of 4</span>
+      <h2>Ancient Mayon Harvest</h2>
+      <p>Harvest all <strong>5 Linsa</strong> roots before time runs out! Hitting a wild boar (<em>opon</em>) costs <strong>-3 seconds</strong>!</p>
+
+      <div class="hud-bar">
+        <span id="farm-timer" class="hud-pill timer-pill">⏱️ 15s</span>
+        <span id="farm-status" class="hud-pill">🌱 0 / 5</span>
+      </div>
+
+      <div id="farm-grid" class="farm-grid-3x3"></div>
+
+      <p id="farm-feedback" class="feedback-msg"></p>
+      <div class="btn-wrapper">
+        <button id="btn-farm-retry" class="btn-secondary hidden" onclick="startFarmGame()">Try Harvest Again ↻</button>
+        <button id="btn-farm-next" class="btn-primary hidden" onclick="nextScreen('screen-context2')">Harvest Complete! Explore Pre-Colonial Roots &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 5. CONTEXT 2: DEEP PRE-COLONIAL HISTORY -->
+    <section id="screen-context2" class="screen">
+      <span class="badge">Pre-Colonial Agricultural Roots</span>
+      <h2>Mount Mayon &amp; Early Bicolanos</h2>
+
+      <!-- ILLUSTRATED BANNER: MOUNT MAYON & HOYOP-HOYOPAN -->
+      <div class="visual-banner">
+        <svg viewBox="0 0 360 120" class="scene-svg" aria-label="Mount Mayon volcano and lush valley">
+          <rect width="360" height="120" rx="12" fill="#ebf8ff"/>
+          <!-- Sun -->
+          <circle cx="295" cy="30" r="16" fill="#f6e05e"/>
+          <!-- Mount Mayon Cone -->
+          <path d="M85 105 Q155 65 174 20 L186 20 Q205 65 275 105 Z" fill="#4a5568"/>
+          <path d="M174 20 L186 20 Q192 34 198 44 Q180 38 162 44 Q168 34 174 20 Z" fill="#edf2f7"/>
+          <!-- Volcanic Ash Smoke -->
+          <path d="M180 16 Q188 8 202 10" stroke="#cbd5e0" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Fertile Green Foothills -->
+          <path d="M0 105 Q90 82 180 102 Q270 85 360 105 L360 120 L0 120 Z" fill="#2d6a4f"/>
+          <path d="M0 110 Q120 95 240 112 L360 108 L360 120 L0 120 Z" fill="#1b4332"/>
+        </svg>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-item">
+          <strong>🌋 Mineral-Rich Volcanic Soil</strong>
+          <p>Centuries of Mount Mayon's tephra and ash created exceptionally fertile loam in Camalig, allowing giant taro (<em>linsa</em> and <em>natong</em>) to thrive year-round without irrigation.</p>
+        </div>
+        <div class="info-item">
+          <strong>🏺 Hoyop-Hoyopan Cave &amp; Ibalong</strong>
+          <p>Excavations in Camalig's Hoyop-Hoyopan Cave (dated <strong>200 B.C.–900 A.D.</strong>) uncovered pottery and tools alongside oral epics like <em>Ibalong</em>, proving root-crop cultivation predated Spanish contact by over a millennium.</p>
+        </div>
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-game3')">Play Archives Game 3 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 6. GAME 3: ARCHIVES SORTING GAME (HARDER: STRICT CHRONOLOGICAL ORDER) -->
+    <section id="screen-game3" class="screen">
+      <span class="badge">Challenge 3 of 4</span>
+      <h2>The Kamalig Storehouse</h2>
+      <p>Preserve all <strong>4 historical records in strict chronological order</strong> (oldest to newest) inside the storehouse!</p>
+
+      <div id="archive-cards" class="archive-cards">
+        <button class="archive-btn" data-order="3" onclick="sortArchive(this, '1609: Fray Marcos de Lisboa records pagnat/pangat in Vocabulario de la Lengua Bicol.')">
+          📖 Fray Lisboa's <em>Vocabulario</em> Dictionary
+        </button>
+        <button class="archive-btn" data-order="1" onclick="sortArchive(this, '200 B.C.–900 A.D.: Early Bicolanos cultivate taro near Hoyop-Hoyopan Cave.')">
+          🏺 Hoyop-Hoyopan Cave Settlement
+        </button>
+        <button class="archive-btn" data-order="4" onclick="sortArchive(this, 'June 10–24: Modern Camalig celebrates the annual Pinangat Festival.')">
+          🎉 Annual Camalig Pinangat Festival
+        </button>
+        <button class="archive-btn" data-order="2" onclick="sortArchive(this, '1569: Capt. Luis Enriquez de Guzman names the town after kamalig huts.')">
+          📜 Capt. Guzman's Expedition Arrival
+        </button>
+      </div>
+
+      <p id="archive-feedback" class="feedback-msg">Step 1 of 4: Select the earliest event</p>
+
+      <div id="kamalig-box" class="kamalig-drop">
+        <span class="kamalig-emoji" role="img" aria-label="Kamalig Storehouse">🛖</span>
+        <div id="sorted-list"></div>
+      </div>
+
+      <div class="btn-wrapper">
+        <button id="btn-archive-next" class="btn-primary hidden" onclick="nextScreen('screen-context3')">Archives Preserved! Read Historical Records &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 7. CONTEXT 3: DEEP HISTORICAL RECORDS -->
+    <section id="screen-context3" class="screen">
+      <span class="badge">Etymology &amp; Archival Proof</span>
+      <h2>From "Kamalig" to "Pangat"</h2>
+
+      <!-- ILLUSTRATED BANNER: BAMBOO KAMALIG STOREHOUSE -->
+      <div class="visual-banner">
+        <svg viewBox="0 0 360 120" class="scene-svg" aria-label="Traditional bamboo kamalig storehouse">
+          <rect width="360" height="120" rx="12" fill="#fefcbf"/>
+          <!-- Ground -->
+          <rect x="0" y="102" width="360" height="18" fill="#d69e2e"/>
+          <!-- Bamboo Stilts -->
+          <rect x="125" y="75" width="8" height="28" fill="#744210"/>
+          <rect x="227" y="75" width="8" height="28" fill="#744210"/>
+          <!-- Woven Bamboo Walls -->
+          <rect x="118" y="48" width="124" height="30" rx="3" fill="#b7791f"/>
+          <rect x="168" y="56" width="24" height="22" fill="#5f370e"/>
+          <!-- Steep Thatched Nipa/Anahaw Roof -->
+          <polygon points="180,12 96,52 264,52" fill="#744210"/>
+          <polygon points="180,18 108,50 252,50" fill="#975a16"/>
+          <!-- Rice/Crop Sacks -->
+          <circle cx="142" cy="70" r="8" fill="#faf089"/>
+          <circle cx="218" cy="70" r="8" fill="#faf089"/>
+        </svg>
+      </div>
+
+      <div class="info-cards">
+        <div class="info-item">
+          <strong>🛖 Why "Camalig"? (1569)</strong>
+          <p>When Spanish captain Luis Enriquez de Guzman arrived in 1569, he found clusters of elevated thatched bamboo huts (<em>kamalig</em>) used by locals to store harvested taro and grain—giving the town its name.</p>
+        </div>
+        <div class="info-item">
+          <strong>📖 First Written Record (1609)</strong>
+          <p>Franciscan friar Marcos de Lisboa documented the Bicol root word <em>pagnat</em> (modern <em>pangat</em>) in his 1609 dictionary, defining it as slow-simmering fish or taro leaves wrapped in foliage until tender.</p>
+        </div>
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-ship')">Open Global Shipping Map &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 8. GAME 4: GLOBAL SHIPPING GAME WITH INTERACTIVE WORLD MAP -->
+    <section id="screen-ship" class="screen">
+      <span class="badge">Challenge 4 of 4</span>
+      <h2>Global Pinangat Express</h2>
+      <p>Select a destination city on the map to send a vacuum-sealed frozen Pinangat care package to loved ones abroad!</p>
+
+      <!-- INTERACTIVE SVG WORLD MAP -->
+      <div class="map-container">
+        <svg viewBox="0 0 400 200" class="world-map-svg" aria-label="World Map showing Bicol to Destination">
+          <!-- Ocean -->
+          <rect width="400" height="200" rx="12" fill="#dbeafe"/>
+          <!-- Latitude/Longitude Grid -->
+          <line x1="0" y1="100" x2="400" y2="100" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="200" y1="0" x2="200" y2="200" stroke="#bfdbfe" stroke-width="1" stroke-dasharray="3 3"/>
+
+          <!-- Simplified Continents -->
+          <!-- North America -->
+          <path d="M35 30 L105 25 L125 60 L95 95 L70 90 L45 60 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+          <!-- South America -->
+          <path d="M105 110 L135 115 L145 155 L120 185 L105 150 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+          <!-- Europe -->
+          <path d="M180 30 L225 25 L235 55 L185 60 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+          <!-- Africa -->
+          <path d="M182 68 L225 68 L235 120 L210 155 L190 120 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+          <!-- Asia -->
+          <path d="M235 28 L335 30 L345 85 L295 105 L245 85 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+          <!-- Australia -->
+          <path d="M305 130 L350 130 L355 162 L310 165 Z" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="1"/>
+
+          <!-- Flight Arc Path (Updated dynamically via JS) -->
+          <path id="map-flight-arc" d="M312 96 Q320 65 338 66" fill="none" stroke="#e53e3e" stroke-width="2.5" stroke-dasharray="5 4"/>
+
+          <!-- Origin Pin: Camalig, Bicol, Philippines -->
+          <circle cx="312" cy="96" r="5" fill="#2d6a4f" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="275" y="112" font-size="8" font-weight="bold" fill="#1b4332">📍 Camalig, PH</text>
+
+          <!-- Destination Pin (Moved dynamically via JS) -->
+          <g id="dest-pin-group" transform="translate(338, 66)">
+            <circle cx="0" cy="0" r="9" fill="rgba(229, 62, 62, 0.25)"/>
+            <circle cx="0" cy="0" r="5" fill="#e53e3e" stroke="#ffffff" stroke-width="1.5"/>
+          </g>
+          <text id="dest-pin-label" x="315" y="55" font-size="8.5" font-weight="bold" fill="#9b2c2c">Tokyo, Japan</text>
+        </svg>
+      </div>
+
+      <div class="form-group">
+        <label for="dest-city">Destination City:</label>
+        <select id="dest-city" class="input-field" onchange="updateMapPreview()">
+          <option value="Tokyo, Japan" data-x="338" data-y="66">🇯🇵 Tokyo, Japan</option>
+          <option value="Dubai, UAE" data-x="246" data-y="82">🇦🇪 Dubai, UAE</option>
+          <option value="London, UK" data-x="188" data-y="44">🇬🇧 London, UK</option>
+          <option value="New York, USA" data-x="104" data-y="62">🇺🇸 New York, USA</option>
+          <option value="Toronto, Canada" data-x="96" data-y="52">🇨🇦 Toronto, Canada</option>
+          <option value="Sydney, Australia" data-x="346" data-y="154">🇦🇺 Sydney, Australia</option>
+          <option value="Manila, Philippines" data-x="306" data-y="90">🇵🇭 Manila, Philippines</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="package-msg">Package Note / Message:</label>
+        <textarea id="package-msg" class="input-field" rows="2" placeholder="Write a warm message from home..."></textarea>
+      </div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="triggerDelivery()">Ship Package Across the Map &rarr;</button>
+      </div>
+    </section>
+
+    <!-- 9. DELIVERY CUTSCENE WITH ANIMATED WORLD MAP FLIGHT -->
+    <section id="screen-cutscene" class="screen">
+      <span class="badge">In Transit</span>
+      <h2 id="cutscene-title">Departing Camalig, Bicol...</h2>
+
+      <div class="map-container">
+        <svg viewBox="0 0 400 200" class="world-map-svg" aria-label="Animated package flight across the world">
+          <rect width="400" height="200" rx="12" fill="#dbeafe"/>
+          <path d="M35 30 L105 25 L125 60 L95 95 L70 90 L45 60 Z" fill="#a7f3d0"/>
+          <path d="M105 110 L135 115 L145 155 L120 185 L105 150 Z" fill="#a7f3d0"/>
+          <path d="M180 30 L225 25 L235 55 L185 60 Z" fill="#a7f3d0"/>
+          <path d="M182 68 L225 68 L235 120 L210 155 L190 120 Z" fill="#a7f3d0"/>
+          <path d="M235 28 L335 30 L345 85 L295 105 L245 85 Z" fill="#a7f3d0"/>
+          <path d="M305 130 L350 130 L355 162 L310 165 Z" fill="#a7f3d0"/>
+
+          <!-- Animated Dashed Route -->
+          <path id="cutscene-flight-arc" class="animated-arc" d="M312 96 Q320 65 338 66" fill="none" stroke="#e53e3e" stroke-width="3" stroke-dasharray="6 4"/>
+
+          <!-- Origin & Destination Markers -->
+          <circle cx="312" cy="96" r="5" fill="#2d6a4f" stroke="#ffffff" stroke-width="1.5"/>
+          <circle id="cutscene-dest-dot" cx="338" cy="66" r="6" fill="#e53e3e" stroke="#ffffff" stroke-width="1.5"/>
+
+          <!-- Flying Plane Icon -->
+          <text id="cutscene-plane" x="312" y="96" font-size="16" text-anchor="middle" dominant-baseline="central">✈️</text>
+        </svg>
+      </div>
+
+      <p id="cutscene-text">Flying frozen pinangat across the oceans...</p>
+    </section>
+
+    <!-- 10. FINAL WEB SUMMARY -->
+    <section id="screen-summary" class="screen">
+      <span class="badge">Presentation Summary</span>
+      <h2>Packages Delivered Wall</h2>
+      <p>Every frozen Pinangat care package shipped during your presentation:</p>
+
+      <div id="summary-grid" class="summary-list"></div>
+
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="resetApp()">Send Another Package &circlearrowleft;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

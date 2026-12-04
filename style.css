@@ -1,0 +1,389 @@
+/* RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: #f5f0eb;
+  color: #2d3748;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* SINGLE ACTION SCREEN CARD */
+.screen {
+  display: none;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 26px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.badge {
+  background: #e6f4ea;
+  color: #137333;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+h1 { font-size: 28px; color: #1b4332; margin-bottom: 6px; }
+h2 { font-size: 22px; color: #2d6a4f; margin-bottom: 8px; }
+p { font-size: 14.5px; color: #4a5568; line-height: 1.5; margin-bottom: 14px; }
+.subtitle { font-size: 16px; color: #718096; margin-bottom: 14px; }
+.intro-note { font-size: 13.5px; color: #718096; max-width: 380px; }
+
+/* BUTTONS */
+.btn-wrapper {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: #2d6a4f;
+  color: #ffffff;
+  border: none;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.btn-wrapper:hover .btn-primary {
+  background: #1b4332;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #edf2f7;
+  color: #2d3748;
+  border: 1px solid #cbd5e0;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* VISUAL BANNERS & INFO CARDS (CONTEXT SCREENS) */
+.visual-banner {
+  width: 100%;
+  margin: 8px 0 14px 0;
+}
+
+.scene-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.info-cards {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.info-item {
+  background: #f8fafc;
+  border-left: 4px solid #2d6a4f;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 13.5px;
+  color: #1b4332;
+  margin-bottom: 3px;
+}
+
+.info-item p {
+  font-size: 13px;
+  margin: 0;
+  color: #4a5568;
+}
+
+/* EMOJI ILLUSTRATIONS */
+.drawing-slot, .pot-display {
+  margin: 10px 0;
+}
+
+.hero-emoji, .pot-emoji, .kamalig-emoji {
+  font-size: 76px;
+  line-height: 1.1;
+  display: inline-block;
+  user-select: none;
+}
+
+.feedback-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d6a4f;
+  margin: 6px 0;
+  min-height: 20px;
+}
+
+.feedback-error {
+  color: #c53030 !important;
+}
+
+/* SHAKE ANIMATION FOR WRONG MOVES */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* GAME 1: COOKING (6 ITEMS) */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.ing-card {
+  background: #f7fafc;
+  border: 2px solid #edf2f7;
+  border-radius: 12px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.ing-card:hover:not(:disabled) {
+  transform: scale(1.04);
+  border-color: #2d6a4f;
+}
+
+.ing-card:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ing-emoji {
+  font-size: 32px;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.ing-card span:last-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.pot-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.tag-badge {
+  background: #d8f3dc;
+  color: #1b4332;
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* GAME 2: FARMING (3x3 GRID + HUD) */
+.hud-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.hud-pill {
+  background: #e6f4ea;
+  color: #1b4332;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.timer-pill {
+  background: #fefcbf;
+  color: #744210;
+}
+
+.timer-danger {
+  background: #fed7d7;
+  color: #9b2c2c;
+}
+
+.farm-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.crop-btn {
+  background: #f4ebd9;
+  border: 2px dashed #cbd5e0;
+  border-radius: 14px;
+  padding: 14px 8px;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.2s ease;
+}
+
+.crop-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  border-color: #2d6a4f;
+}
+
+.crop-emoji {
+  font-size: 36px;
+  line-height: 1.1;
+  display: inline-block;
+}
+
+/* GAME 3: ARCHIVES */
+.archive-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.archive-btn {
+  background: #edf2f7;
+  border: 1px solid #cbd5e0;
+  padding: 11px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.archive-btn:hover {
+  background: #e2e8f0;
+}
+
+.kamalig-drop {
+  background: #fefcbf;
+  border: 2px solid #ecc94b;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+
+/* GAME 4 & CUTSCENE: INTERACTIVE WORLD MAP */
+.map-container {
+  width: 100%;
+  margin: 8px 0 14px 0;
+}
+
+.world-map-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid #bfdbfe;
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -20; }
+}
+
+.animated-arc {
+  animation: dashFlow 0.8s linear infinite;
+}
+
+.form-group {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a5568;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* SUMMARY SCREEN */
+.summary-list {
+  width: 100%;
+  max-height: 250px;
+  overflow-y: auto;
+  text-align: left;
+  margin: 10px 0;
+}
+
+.summary-card {
+  background: #f7fafc;
+  border-left: 4px solid #2d6a4f;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.summary-card strong { color: #1b4332; font-size: 14px; }
+.summary-card p { font-size: 13px; margin: 4px 0 0 0; font-style: italic; color: #4a5568; }
